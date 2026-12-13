@@ -3,129 +3,453 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contagem Regressiva – 50 anos da Elenice</title>
+<title>🎉 50 anos da Elenice – Contagem regressiva</title>
 <style>
+  :root {
+    --fundo: #faf8f5;
+    --tinta: #1f1f23;
+    --suave: #6b6b73;
+    --linha: #ebe7e1;
+    --acento: #e0386f;
+    --ambar: #f2a22c;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    font-family: Georgia, "Times New Roman", serif;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 45%, #fbc2eb 100%);
-    color: #5a1f3a;
+    font-family: "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    color: var(--tinta);
+    background: var(--fundo);
     overflow-x: hidden;
-    padding: 24px;
+    padding: 28px 14px 50px;
   }
+  .wrap { max-width: 760px; margin: 0 auto; position: relative; z-index: 2; display: grid; gap: 16px; }
   .card {
-    background: rgba(255,255,255,.75);
-    backdrop-filter: blur(8px);
-    border-radius: 28px;
-    padding: 40px 32px;
-    max-width: 760px; width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(120, 30, 70, .25);
-    position: relative; z-index: 2;
+    background: #fff;
+    border: 1px solid var(--linha);
+    border-radius: 22px;
+    padding: 28px 22px;
   }
-  .emoji { font-size: 3rem; margin-bottom: 8px; }
-  h1 { font-size: clamp(1.8rem, 6vw, 3rem); margin-bottom: 6px; }
-  h1 span { color: #d6336c; }
-  .sub { font-size: 1.1rem; opacity: .8; margin-bottom: 28px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  h2 { font-size: .8rem; margin-bottom: 16px; color: var(--suave); letter-spacing: 1.6px; text-transform: uppercase; font-weight: 600; }
+
+  /* ---------- HERO ---------- */
+  .hero { text-align: center; padding: 38px 22px 30px; }
+  .selo {
+    display: inline-block; cursor: pointer; user-select: none;
+    font-size: clamp(5rem, 22vw, 8.5rem); font-weight: 800; line-height: 1; letter-spacing: -4px;
+    background: linear-gradient(120deg, var(--acento), var(--ambar), var(--acento));
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: brilho 6s linear infinite, pulsar 3s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .selo.gira { animation: brilho 6s linear infinite, giro .9s ease; }
+  @keyframes brilho { to { background-position: 250% 0; } }
+  @keyframes pulsar { 50% { transform: scale(1.05) rotate(-2deg); } }
+  @keyframes giro { to { transform: rotate(360deg) scale(1.2); } }
+  .hero h1 { font-size: clamp(1.3rem, 5vw, 1.9rem); font-weight: 600; margin: 4px 0 6px; }
+  .hero h1 span { color: var(--acento); }
+  .sub { color: var(--suave); margin-bottom: 26px; font-size: .98rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .box {
-    background: linear-gradient(160deg, #d6336c, #a61e4d);
-    color: #fff; border-radius: 18px; padding: 18px 6px;
-    box-shadow: 0 8px 18px rgba(166, 30, 77, .35);
+    background: var(--fundo); border: 1px solid var(--linha);
+    border-radius: 16px; padding: 16px 4px 12px;
   }
-  .num { font-size: clamp(1.8rem, 8vw, 3.4rem); font-weight: bold; font-variant-numeric: tabular-nums; }
-  .label { font-size: clamp(.7rem, 2.6vw, 1rem); text-transform: uppercase; letter-spacing: 1px; opacity: .9; }
-  .date { margin-top: 26px; font-size: 1rem; opacity: .75; }
-  .party h2 { font-size: clamp(2rem, 8vw, 3.4rem); color: #d6336c; margin: 10px 0; }
-  .party p { font-size: 1.3rem; }
-  .hidden { display: none; }
-  canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .num { font-size: clamp(1.9rem, 9vw, 3.2rem); font-weight: 700; font-variant-numeric: tabular-nums; display: inline-block; }
+  .num.vira { animation: vira .45s ease; }
+  @keyframes vira { 0% { transform: translateY(-40%) scale(.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .label { font-size: clamp(.62rem, 2.4vw, .78rem); text-transform: uppercase; letter-spacing: 1.6px; color: var(--suave); }
+
+  .barra { margin-top: 24px; height: 6px; background: var(--linha); border-radius: 99px; overflow: hidden; }
+  .barra > div { height: 100%; width: 0; border-radius: 99px; background: var(--acento); transition: width 1s ease; }
+  .barra-txt { margin-top: 8px; font-size: .82rem; color: var(--suave); }
+
+  .festa-on { display: none; }
+  .festa-on h2 { font-size: clamp(1.6rem, 7vw, 2.6rem); color: var(--acento); margin: 8px 0; letter-spacing: 0; text-transform: none; font-weight: 700; }
+  .festa-on p { font-size: 1.1rem; }
+  .modo-festa .grid, .modo-festa .barra, .modo-festa .barra-txt { display: none; }
+  .modo-festa .festa-on { display: block; }
+
+  /* ---------- MINI CARDS ---------- */
+  .duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .duplo { grid-template-columns: 1fr; } }
+  .mini { text-align: center; }
+  .mini .ico { font-size: 1.9rem; }
+  .mini .grande { font-size: 1.05rem; font-weight: 600; margin: 6px 0 4px; }
+  .mini .peq { color: var(--suave); font-size: .9rem; }
+
+  /* ---------- NÚMEROS ---------- */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  .stat { background: var(--fundo); border-radius: 14px; padding: 14px 8px; text-align: center; }
+  .stat b { display: block; font-size: clamp(1.05rem, 4.4vw, 1.45rem); color: var(--acento); font-variant-numeric: tabular-nums; word-break: break-all; }
+  .stat small { color: var(--suave); font-size: .78rem; }
+  .nota { margin-top: 10px; font-size: .75rem; color: var(--suave); }
+
+  /* ---------- BOTÕES ---------- */
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  button {
+    font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; color: #fff;
+    background: var(--tinta); border: 1px solid var(--tinta); border-radius: 99px; padding: 11px 20px;
+    transition: transform .12s, background .12s;
+  }
+  button:hover { transform: translateY(-2px); background: #34343b; }
+  button:active { transform: scale(.96); }
+  button.mudo { background: #fff; color: var(--tinta); border-color: var(--linha); }
+  button.mudo:hover { background: var(--fundo); }
+
+  /* ---------- JOGO ---------- */
+  .placar { text-align: center; font-size: 1rem; margin-bottom: 8px; color: var(--suave); }
+  .placar b { color: var(--acento); font-size: 1.7rem; margin-left: 4px; }
+
+  footer { text-align: center; color: var(--suave); font-size: .82rem; padding: 8px; }
+
+  /* ---------- BALÕES ---------- */
+  #baloes { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+  .balao {
+    position: absolute; bottom: -140px; pointer-events: auto; cursor: pointer;
+    border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.8) 0 8%, var(--cor) 38%, rgba(0,0,0,.18) 135%);
+    box-shadow: inset -5px -7px 12px rgba(0,0,0,.14), 0 6px 14px rgba(0,0,0,.10);
+    animation: subir linear forwards;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .balao::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 46px;
+    background: rgba(0,0,0,.22); transform: translateX(-50%);
+  }
+  @keyframes subir {
+    0%   { transform: translate(0, 0) rotate(-4deg); }
+    25%  { transform: translate(24px, -35vh) rotate(5deg); }
+    50%  { transform: translate(-22px, -70vh) rotate(-5deg); }
+    75%  { transform: translate(18px, -105vh) rotate(4deg); }
+    100% { transform: translate(0, -150vh) rotate(0); }
+  }
+  .balao.estoura { animation: estourar .18s ease-out forwards; }
+  @keyframes estourar { to { transform: scale(1.7); opacity: 0; } }
+
+  #confete { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; z-index: 12;
+    transform: translate(-50%, 140%); transition: transform .35s ease;
+    background: var(--tinta); color: #fff; font-weight: 500;
+    padding: 14px 20px; border-radius: 16px; max-width: 90vw; text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+  }
+  #toast.on { transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .selo { animation: none; }
+  }
 </style>
 </head>
 <body>
 <canvas id="confete"></canvas>
+<div id="baloes"></div>
+<div id="toast"></div>
 
-<div class="card">
-  <div class="emoji">🎂</div>
-  <h1>Falta pouco para os <span>50 anos</span> da <span>Elenice</span>!</h1>
-  <p class="sub">Contagem regressiva para o dia 16 de dezembro</p>
+<div class="wrap">
 
-  <div id="contador" class="grid">
-    <div class="box"><div class="num" id="dias">0</div><div class="label">Dias</div></div>
-    <div class="box"><div class="num" id="horas">0</div><div class="label">Horas</div></div>
-    <div class="box"><div class="num" id="minutos">0</div><div class="label">Minutos</div></div>
-    <div class="box"><div class="num" id="segundos">0</div><div class="label">Segundos</div></div>
-  </div>
+  <!-- HERO / CONTAGEM -->
+  <section class="card hero" id="hero">
+    <div class="selo" id="selo" title="Clique!">50</div>
+    <h1>Os <span>50 anos</span> da <span>Elenice</span> 🎂</h1>
+    <p class="sub" id="dataFesta"></p>
 
-  <div id="festa" class="party hidden">
-    <h2>🎉 Parabéns, Elenice! 🎉</h2>
-    <p>Hoje você completa 50 anos! Muita saúde, alegria e amor! 💖</p>
-  </div>
+    <div class="grid" id="contador">
+      <div class="box"><div class="num" id="dias">0</div><div class="label">Dias</div></div>
+      <div class="box"><div class="num" id="horas">00</div><div class="label">Horas</div></div>
+      <div class="box"><div class="num" id="minutos">00</div><div class="label">Min</div></div>
+      <div class="box"><div class="num" id="segundos">00</div><div class="label">Seg</div></div>
+    </div>
 
-  <p class="date" id="data"></p>
+    <div class="barra"><div id="progresso"></div></div>
+    <div class="barra-txt" id="progressoTxt"></div>
+
+    <div class="festa-on" id="festaOn">
+      <h2 id="festaTitulo">🎉 É HOJE! 🎉</h2>
+      <p id="festaTexto">A festa da Elenice começou! Hora de celebrar! 🥳</p>
+    </div>
+  </section>
+
+  <!-- ANIVERSÁRIO x FESTA -->
+  <section class="duplo">
+    <div class="card mini">
+      <div class="ico">🎂</div>
+      <div class="grande">Dia do aniversário</div>
+      <div class="peq" id="aniv"></div>
+    </div>
+    <div class="card mini">
+      <div class="ico">🥳</div>
+      <div class="grande">Dia da festa</div>
+      <div class="peq" id="festaInfo"></div>
+    </div>
+  </section>
+
+  <!-- ELENICE EM NÚMEROS -->
+  <section class="card">
+    <h2>Elenice em números · ao vivo</h2>
+    <div class="stats">
+      <div class="stat"><b id="sAnos">50</b><small>voltas ao redor do Sol ☀️</small></div>
+      <div class="stat"><b id="sDias">0</b><small>dias vividos</small></div>
+      <div class="stat"><b id="sHoras">0</b><small>horas de história</small></div>
+      <div class="stat"><b id="sMin">0</b><small>minutos de vida</small></div>
+      <div class="stat"><b id="sSeg">0</b><small>segundos (e contando!)</small></div>
+      <div class="stat"><b id="sBat">0</b><small>batidas de coração 💓*</small></div>
+    </div>
+    <p class="nota">*Estimativa com média de 72 batimentos por minuto.</p>
+  </section>
+
+  <!-- JOGO + AÇÕES -->
+  <section class="card">
+    <h2>Estoure os balões 🎈</h2>
+    <div class="placar">Balões estourados: <b id="placar">0</b></div>
+    <p class="nota" style="text-align:center;margin:-4px 0 16px">Toque nos balões que sobem pela tela. A cada 25 balões estourados, chove confete!</p>
+    <div class="botoes">
+      <button id="btnConfete">🎊 Soltar confete</button>
+      <button id="btnCal">📅 Salvar no calendário</button>
+      <button class="mudo" id="btnSom">🔊 Som: ligado</button>
+    </div>
+  </section>
+
+  <footer>Feito com 💖 para a Elenice</footer>
 </div>
 
 <script>
-  const DIA = 16, MES = 11; // 16 de dezembro (mês 11 = dezembro)
-
-  function proximoAniversario() {
-    const agora = new Date();
-    let alvo = new Date(agora.getFullYear(), MES, DIA, 0, 0, 0);
-    const fimDoDia = new Date(agora.getFullYear(), MES, DIA, 23, 59, 59);
-    if (agora > fimDoDia) alvo = new Date(agora.getFullYear() + 1, MES, DIA, 0, 0, 0);
-    return alvo;
-  }
-
-  const alvo = proximoAniversario();
-  document.getElementById('data').textContent =
-    'Aniversário: ' + alvo.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  /* ================== CONFIGURAÇÃO (edite aqui) ================== */
+  const CFG = {
+    nome: 'Elenice',
+    nasc: new Date(1976, 11, 16, 0, 0, 0),        // nascimento: 16/12/1976
+    aniversario: new Date(2026, 11, 16, 0, 0, 0), // dia do aniversário
+    festa: new Date(2026, 11, 20, 12, 30, 0),     // festa: domingo 20/12 às 12h30
+    duracaoFestaHoras: 6,
+    inicioContagem: new Date(2026, 10, 13, 0, 0, 0),
+    local: ''                                     // ex.: 'Salão de Festas Bela Vista'
+  };
+  /* =============================================================== */
 
   const $ = id => document.getElementById(id);
-  let festejando = false;
+  const fmt = n => n.toLocaleString('pt-BR');
+  const pad = n => String(n).padStart(2, '0');
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const dataLonga = d => cap(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }));
+  const horaCurta = d => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-  function atualizar() {
-    const agora = new Date();
-    const diff = alvo - agora;
+  /* ---------- Confete ---------- */
+  const cv = $('confete'), cx = cv.getContext('2d');
+  let parts = [], raf = null;
+  const CORES = ['#ff5d8f', '#ffd166', '#6ee7ff', '#7dffb0', '#ffffff', '#c792ff', '#ff9f43'];
+  function ajusta() { cv.width = innerWidth; cv.height = innerHeight; }
+  ajusta(); addEventListener('resize', ajusta);
 
-    if (diff <= 0) {
-      $('contador').classList.add('hidden');
-      $('festa').classList.remove('hidden');
-      if (!festejando) { festejando = true; confete(); }
-      return;
-    }
-    const s = Math.floor(diff / 1000);
-    $('dias').textContent = Math.floor(s / 86400);
-    $('horas').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
-    $('minutos').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-    $('segundos').textContent = String(s % 60).padStart(2, '0');
-  }
-
-  function confete() {
-    const c = $('confete'), ctx = c.getContext('2d');
-    const ajustar = () => { c.width = innerWidth; c.height = innerHeight; };
-    ajustar(); addEventListener('resize', ajustar);
-    const cores = ['#d6336c','#ffd43b','#74c0fc','#69db7c','#fff','#f783ac'];
-    const pecas = Array.from({ length: 160 }, () => ({
-      x: Math.random() * c.width, y: Math.random() * -c.height,
-      r: 4 + Math.random() * 6, v: 1.5 + Math.random() * 3,
-      d: Math.random() * Math.PI * 2, cor: cores[Math.floor(Math.random() * cores.length)]
-    }));
-    (function quadro() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      pecas.forEach(p => {
-        p.y += p.v; p.d += 0.05; p.x += Math.sin(p.d);
-        if (p.y > c.height) { p.y = -10; p.x = Math.random() * c.width; }
-        ctx.fillStyle = p.cor;
-        ctx.fillRect(p.x, p.y, p.r, p.r * 1.6);
+  function burst(x, y, n = 45) {
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x, y, vx: (Math.random() - .5) * 11, vy: Math.random() * -10 - 2,
+        w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+        a: Math.random() * 6.28, va: (Math.random() - .5) * .4,
+        cor: CORES[(Math.random() * CORES.length) | 0]
       });
-      requestAnimationFrame(quadro);
-    })();
+    }
+    roda();
+  }
+  function chuva(n = 80) {
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x: Math.random() * cv.width, y: -20 - Math.random() * 200,
+        vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3,
+        w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+        a: Math.random() * 6.28, va: (Math.random() - .5) * .3,
+        cor: CORES[(Math.random() * CORES.length) | 0]
+      });
+    }
+    roda();
+  }
+  function roda() { if (!raf) raf = requestAnimationFrame(loop); }
+  function loop() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(p => p.y < cv.height + 30);
+    for (const p of parts) {
+      p.vy += .18; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a);
+      cx.fillStyle = p.cor; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cx.restore();
+    }
+    raf = parts.length ? requestAnimationFrame(loop) : null;
+    if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
   }
 
-  atualizar();
-  setInterval(atualizar, 1000);
+  /* ---------- Som ---------- */
+  let som = true, audio = null;
+  function pop() {
+    if (!som) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(520 + Math.random() * 300, audio.currentTime);
+      o.frequency.exponentialRampToValueAtTime(70, audio.currentTime + .16);
+      g.gain.setValueAtTime(.28, audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .17);
+      o.connect(g); g.connect(audio.destination);
+      o.start(); o.stop(audio.currentTime + .18);
+    } catch (e) {}
+  }
+  $('btnSom').onclick = () => {
+    som = !som;
+    $('btnSom').textContent = som ? '🔊 Som: ligado' : '🔇 Som: desligado';
+  };
+
+  /* ---------- Toast ---------- */
+  let tT;
+  function toast(txt) {
+    const t = $('toast'); t.textContent = txt; t.classList.add('on');
+    clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 4200);
+  }
+
+  /* ---------- Contagem ---------- */
+  let ultimo = {}, festejou = false, chuvaTimer = null;
+  function setNum(id, v) {
+    const el = $(id);
+    if (ultimo[id] !== v) {
+      ultimo[id] = v; el.textContent = v;
+      el.classList.remove('vira'); void el.offsetWidth; el.classList.add('vira');
+    }
+  }
+
+  function tick() {
+    const agora = new Date();
+    const diff = CFG.festa - agora;
+    const fim = new Date(+CFG.festa + CFG.duracaoFestaHoras * 36e5);
+    const rolando = diff <= 0 && agora < fim;
+    const acabou = agora >= fim;
+
+    if (diff > 0) {
+      const s = Math.floor(diff / 1000);
+      const d = Math.floor(s / 86400);
+      setNum('dias', d);
+      setNum('horas', pad(Math.floor((s % 86400) / 3600)));
+      setNum('minutos', pad(Math.floor((s % 3600) / 60)));
+      setNum('segundos', pad(s % 60));
+
+      const total = CFG.festa - CFG.inicioContagem;
+      const pct = Math.min(100, Math.max(0, ((agora - CFG.inicioContagem) / total) * 100));
+      $('progresso').style.width = pct.toFixed(1) + '%';
+      $('progressoTxt').textContent = pct.toFixed(1).replace('.', ',') + '% do caminho até a festa já foi percorrido 🚀';
+      document.title = `⏳ Faltam ${d}d ${pad(Math.floor((s % 86400) / 3600))}h para os 50 anos da Elenice!`;
+    } else {
+      $('hero').classList.add('modo-festa');
+      if (rolando) {
+        $('festaTitulo').textContent = '🎉 A FESTA COMEÇOU! 🎉';
+        $('festaTexto').textContent = 'Parabéns, Elenice! 50 anos de muito amor, alegria e história! 🥳💖';
+        document.title = '🎉 A festa da Elenice começou!';
+        if (!festejou) {
+          festejou = true; chuva(150);
+          chuvaTimer = setInterval(() => chuva(20), 1500);
+        }
+      } else if (acabou) {
+        $('festaTitulo').textContent = '💖 Que festa linda! 💖';
+        $('festaTexto').textContent = 'Obrigado por celebrar os 50 anos da Elenice. Bem-vindos aos 51! 🎂';
+        document.title = '💖 50 anos da Elenice – Que festa!';
+        if (chuvaTimer) { clearInterval(chuvaTimer); chuvaTimer = null; }
+      }
+    }
+
+    /* aniversário */
+    const hoje0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    const dd = Math.round((CFG.aniversario - hoje0) / 864e5);
+    const dataAniv = dataLonga(CFG.aniversario);
+    if (dd > 0) $('aniv').textContent = `${dataAniv} · faltam ${dd} dia${dd > 1 ? 's' : ''}`;
+    else if (dd === 0) $('aniv').textContent = `${dataAniv} · 🎉 É HOJE! Parabéns!`;
+    else $('aniv').textContent = `${dataAniv} · já comemorado! 🎂`;
+
+    /* números ao vivo */
+    const ms = agora - CFG.nasc;
+    const sec = Math.floor(ms / 1000), min = Math.floor(sec / 60), h = Math.floor(min / 60);
+    $('sDias').textContent = fmt(Math.floor(h / 24));
+    $('sHoras').textContent = fmt(h);
+    $('sMin').textContent = fmt(min);
+    $('sSeg').textContent = fmt(sec);
+    $('sBat').textContent = fmt(min * 72);
+  }
+
+  $('dataFesta').textContent =
+    `Festa: ${dataLonga(CFG.festa)} às ${horaCurta(CFG.festa)}` + (CFG.local ? ` · ${CFG.local}` : '');
+  $('festaInfo').textContent =
+    `${dataLonga(CFG.festa)} · ${horaCurta(CFG.festa)}` + (CFG.local ? ` · ${CFG.local}` : '');
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Selo 50 ---------- */
+  $('selo').onclick = e => {
+    const s = $('selo'); s.classList.remove('gira'); void s.offsetWidth; s.classList.add('gira');
+    burst(e.clientX, e.clientY, 70); pop();
+  };
+
+  /* ---------- Balões ---------- */
+  const camada = $('baloes');
+  const COR_BALAO = ['#ff5d8f', '#ffd166', '#6ee7ff', '#7dffb0', '#c792ff', '#ff9f43', '#ff6b6b'];
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MAX = innerWidth < 600 ? 7 : 12;
+  let estourados = 0;
+
+  function novoBalao() {
+    if (document.hidden || camada.children.length >= MAX) return;
+    const b = document.createElement('div');
+    const tam = 44 + Math.random() * 30;
+    b.className = 'balao';
+    b.style.cssText =
+      `left:${2 + Math.random() * 88}%;width:${tam}px;height:${tam * 1.22}px;` +
+      `--cor:${COR_BALAO[(Math.random() * COR_BALAO.length) | 0]};` +
+      `animation-duration:${9 + Math.random() * 8}s`;
+    b.addEventListener('animationend', ev => { if (ev.animationName === 'subir') b.remove(); });
+    b.addEventListener('pointerdown', ev => {
+      ev.stopPropagation();
+      if (b.classList.contains('estoura')) return;
+      b.classList.add('estoura');
+      const r = b.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 26);
+      pop();
+      estourados++; $('placar').textContent = estourados;
+      if (estourados % 25 === 0) { chuva(140); toast('🎉 ' + estourados + ' balões! Chuva de confete!'); }
+      setTimeout(() => b.remove(), 200);
+    });
+    camada.appendChild(b);
+  }
+  if (!reduzido) { for (let i = 0; i < 4; i++) setTimeout(novoBalao, i * 500); setInterval(novoBalao, 1200); }
+
+  /* ---------- Clique em qualquer lugar = confete ---------- */
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a,input,textarea,.balao,.selo')) return;
+    burst(e.clientX, e.clientY, 16);
+  });
+  $('btnConfete').onclick = () => { chuva(130); pop(); };
+
+  /* ---------- Calendário (.ics) ---------- */
+  function icsData(d) {
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+  }
+  $('btnCal').onclick = () => {
+    const fim = new Date(+CFG.festa + CFG.duracaoFestaHoras * 36e5);
+    const linhas = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Festa Elenice//PT', 'BEGIN:VEVENT',
+      'UID:festa-elenice-50anos@local', 'DTSTAMP:' + icsData(new Date()),
+      'DTSTART:' + icsData(CFG.festa), 'DTEND:' + icsData(fim),
+      'SUMMARY:🎉 Festa de 50 anos da Elenice',
+      'DESCRIPTION:Venha celebrar os 50 anos da Elenice!'
+    ];
+    if (CFG.local) linhas.push('LOCATION:' + CFG.local);
+    linhas.push('BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Hoje tem festa da Elenice!', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
+    const blob = new Blob([linhas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'festa-elenice-50-anos.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('📅 Arquivo de calendário baixado! Abra para salvar o evento.');
+  };
+
+  /* ---------- Se hoje é o aniversário, comemora ao abrir ---------- */
+  const h0 = new Date(); h0.setHours(0, 0, 0, 0);
+  if (+h0 === +CFG.aniversario) setTimeout(() => { chuva(150); toast('🎂 Hoje é o aniversário da Elenice! Parabéns!'); }, 800);
 </script>
 </body>
 </html>
