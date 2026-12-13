@@ -208,7 +208,6 @@
     <p class="nota" style="text-align:center;margin:-4px 0 16px">Toque nos balões que sobem pela tela. A cada 25 balões estourados, chove confete!</p>
     <div class="botoes">
       <button id="btnConfete">🎊 Soltar confete</button>
-      <button id="btnCal">📅 Salvar no calendário</button>
       <button class="mudo" id="btnSom">🔊 Som: ligado</button>
     </div>
   </section>
@@ -424,28 +423,6 @@
     burst(e.clientX, e.clientY, 16);
   });
   $('btnConfete').onclick = () => { chuva(130); pop(); };
-
-  /* ---------- Calendário (.ics) ---------- */
-  function icsData(d) {
-    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
-  }
-  $('btnCal').onclick = () => {
-    const fim = new Date(+CFG.festa + CFG.duracaoFestaHoras * 36e5);
-    const linhas = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Festa Elenice//PT', 'BEGIN:VEVENT',
-      'UID:festa-elenice-50anos@local', 'DTSTAMP:' + icsData(new Date()),
-      'DTSTART:' + icsData(CFG.festa), 'DTEND:' + icsData(fim),
-      'SUMMARY:🎉 Festa de 50 anos da Elenice',
-      'DESCRIPTION:Venha celebrar os 50 anos da Elenice!'
-    ];
-    if (CFG.local) linhas.push('LOCATION:' + CFG.local);
-    linhas.push('BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Hoje tem festa da Elenice!', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
-    const blob = new Blob([linhas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'festa-elenice-50-anos.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-    toast('📅 Arquivo de calendário baixado! Abra para salvar o evento.');
-  };
 
   /* ---------- Se hoje é o aniversário, comemora ao abrir ---------- */
   const h0 = new Date(); h0.setHours(0, 0, 0, 0);
